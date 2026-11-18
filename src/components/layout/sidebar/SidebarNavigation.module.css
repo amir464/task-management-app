@@ -26,6 +26,9 @@
   color: var(--color-surface);
 }
 .active {
-  background-color: #007bff;
+  background-color: #354b70;
   color: white;
+}
+.link.link:hover {
+  background-color: #2d405f;
 }

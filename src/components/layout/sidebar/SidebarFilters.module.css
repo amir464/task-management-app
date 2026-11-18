@@ -1,0 +1,36 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 14px;
+  color: #fff;
+}
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: none;
+  padding: 15px;
+  margin: 0;
+  min-width: 0;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.option label {
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.option input[type="radio"] {
+  accent-color: #6366f1;
+  cursor: pointer;
+}
