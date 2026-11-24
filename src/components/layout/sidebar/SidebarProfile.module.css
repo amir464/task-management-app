@@ -3,6 +3,7 @@
   align-items: center;
   gap: 12px;
   width: 100%;
+  box-sizing: border-box;
   padding: 16px 12px;
   border-top: 1px solid #40516b;
 }
@@ -12,11 +13,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-
   width: 44px;
   height: 44px;
   border-radius: 50%;
-
   background-color: #40577a;
   color: #ffffff;
 }
@@ -34,7 +33,6 @@
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
-
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -44,7 +42,6 @@
   margin: 0;
   color: #aab8cc;
   font-size: 12px;
-
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -53,4 +50,112 @@
 .chevron {
   flex-shrink: 0;
   color: #aab8cc;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .profile {
+    justify-content: center;
+    padding: 16px 0;
+    gap: 0;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  [data-sidebar-state="expanded"] .profile {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 16px 12px;
+  }
+
+  .userInfo {
+    flex: 0 1 auto;
+    max-width: 0;
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transform: translateX(-8px);
+    transition:
+      max-width 280ms ease,
+      opacity 220ms ease,
+      transform 280ms ease,
+      visibility 280ms;
+  }
+
+  .chevron {
+    width: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transition:
+      width 280ms ease,
+      opacity 220ms ease,
+      visibility 280ms;
+  }
+
+  [data-sidebar-state="expanded"] .userInfo {
+    flex: 1 1 auto;
+    max-width: 180px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  [data-sidebar-state="expanded"] .chevron {
+    width: 18px;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile {
+    width: 100%;
+    padding: 16px 8px;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .userInfo {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    opacity: 1;
+    visibility: visible;
+    overflow: hidden;
+
+    transform: none;
+  }
+
+  .userName {
+    font-size: 14px;
+  }
+
+  .accountType {
+    font-size: 12px;
+  }
+
+  .chevron {
+    width: 18px;
+    flex-shrink: 0;
+    opacity: 1;
+    visibility: visible;
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .userInfo,
+  .chevron {
+    transition: none;
+    transform: none;
+  }
 }

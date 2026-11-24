@@ -1,0 +1,189 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 76px;
+  box-sizing: border-box;
+  padding: 16px 24px;
+  background-color: var(--color-background);
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background-color: transparent;
+  color: #29344d;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.menuButton:hover {
+  background-color: #e9edf5;
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid #2878f0;
+  outline-offset: 3px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 1 460px;
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0 16px;
+
+  border-radius: 9999px;
+  background-color: #f0f2f8;
+  color: #29344d;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search:focus-within {
+  background-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(40, 120, 240, 0.2);
+}
+
+.search svg {
+  flex-shrink: 0;
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #29344d;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.search input::placeholder {
+  color: #8993a7;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #29344d;
+}
+
+.actionItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.actions > svg {
+  cursor: pointer;
+}
+
+.badge {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header {
+    gap: 16px;
+    padding: 16px 20px;
+  }
+
+  .search {
+    flex: 1;
+    max-width: none;
+  }
+
+  .actions {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    min-height: 64px;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .menuButton {
+    display: flex;
+    width: 40px;
+    height: 40px;
+  }
+
+  .search {
+    flex: 1;
+    max-width: none;
+    height: 42px;
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .search svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .search input {
+    font-size: 13px;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+
+  .actions > svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .badge {
+    width: 17px;
+    height: 17px;
+    top: -7px;
+    right: -7px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuButton,
+  .search {
+    transition: none;
+  }
+}

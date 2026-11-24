@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  border-top: 1px solid #40516b;
+  padding: 25px;
 }
 .title {
   display: flex;
@@ -33,4 +35,76 @@
 .option input[type="radio"] {
   accent-color: #6366f1;
   cursor: pointer;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .filters {
+    opacity: 0;
+    visibility: hidden;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+    padding: 0;
+
+    transition:
+      opacity 220ms ease,
+      transform 280ms ease,
+      max-height 280ms ease,
+      visibility 280ms;
+  }
+
+  [data-sidebar-state="expanded"] .filters {
+    opacity: 1;
+    visibility: visible;
+    max-height: 280px;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filters {
+    transition: none;
+    transform: none;
+  }
+}
+@media (max-width: 768px) {
+  .filters {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 8px;
+    gap: 12px;
+  }
+
+  .title {
+    font-size: 14px;
+    gap: 10px;
+  }
+
+  .fieldset {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 8px;
+    gap: 4px;
+  }
+
+  .option {
+    min-height: 44px;
+    gap: 12px;
+  }
+
+  .option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .option label {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-height: 44px;
+    font-size: 14px;
+  }
 }

@@ -1,8 +1,10 @@
-
 .appearance {
   width: 100%;
+  box-sizing: border-box;
   display: flex;
   justify-content: center;
+  border-top: 1px solid #40516b;
+  padding: 25px;
 }
 
 .themeSwitcher {
@@ -22,22 +24,18 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-
+  min-height: 40px;
   padding: 9px 12px;
   border: none;
   border-radius: 9999px;
-
   background-color: transparent;
   color: #aab6cd;
-
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-
   cursor: pointer;
-
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -61,4 +59,60 @@
 
 .active:hover {
   background-color: #2878f0;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .appearance {
+    opacity: 0;
+    visibility: hidden;
+    max-height: 0;
+    padding: 0;
+    border-top-width: 0;
+    overflow: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+
+    transition:
+      opacity 220ms ease,
+      transform 280ms ease,
+      max-height 280ms ease,
+      padding 280ms ease,
+      border-top-width 280ms ease,
+      visibility 280ms;
+  }
+
+  :global([data-sidebar-state="expanded"]) .appearance {
+    opacity: 1;
+    visibility: visible;
+    max-height: 120px;
+    padding: 25px;
+    border-top-width: 1px;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .appearance {
+    width: 100%;
+    padding: 18px 8px;
+  }
+
+  .themeSwitcher {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .button {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appearance,
+  .button {
+    transition: none;
+    transform: none;
+  }
 }

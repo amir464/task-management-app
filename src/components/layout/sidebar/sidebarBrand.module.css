@@ -1,13 +1,105 @@
-.link {
-  text-decoration: none;
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.desktopLink {
   display: flex;
   align-items: center;
   gap: 10px;
+  text-decoration: none;
+  color: var(--color-surface);
 }
+
+.desktopBrandName,
+.brandName {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
 .logo {
   width: 40px;
   height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
-.span {
+
+.tabletToggle {
+  display: none;
+}
+
+.closeButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
   color: var(--color-surface);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .desktopLink {
+    display: none;
+  }
+
+  .tabletToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--color-surface);
+
+    cursor: pointer;
+  }
+
+  .brandName {
+    display: none;
+  }
+
+  :global([data-sidebar-state="expanded"]) .tabletToggle {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  :global([data-sidebar-state="expanded"]) .brandName {
+    display: inline;
+  }
+
+  :global([data-sidebar-state="expanded"]) .closeButton {
+    display: flex;
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 768px) {
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .closeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+  }
 }
