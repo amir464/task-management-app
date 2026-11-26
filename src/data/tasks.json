@@ -1,0 +1,75 @@
+
+[
+  {
+    "id": "task-1",
+    "title": "Complete React Dashboard",
+    "description": "Build the main dashboard layout and components.",
+    "status": "in-progress",
+    "priority": "high",
+    "dueDate": "2026-11-28",
+    "isImportant": true,
+    "isDeleted": false,
+    "createdAt": "2026-11-24T10:00:00.000Z",
+    "updatedAt": "2026-11-25T12:00:00.000Z"
+  },
+  {
+    "id": "task-2",
+    "title": "Design Login Page",
+    "description": "Create a responsive login page.",
+    "status": "pending",
+    "priority": "medium",
+    "dueDate": "2026-11-29",
+    "isImportant": false,
+    "isDeleted": false,
+    "createdAt": "2026-11-24T11:00:00.000Z",
+    "updatedAt": "2026-11-24T11:00:00.000Z"
+  },
+  {
+    "id": "task-3",
+    "title": "Review API Documentation",
+    "description": "Review endpoints and response structures.",
+    "status": "completed",
+    "priority": "low",
+    "dueDate": "2026-11-25",
+    "isImportant": false,
+    "isDeleted": false,
+    "createdAt": "2026-11-22T09:00:00.000Z",
+    "updatedAt": "2026-11-25T15:00:00.000Z"
+  },
+  {
+    "id": "task-4",
+    "title": "Prepare Project Presentation",
+    "description": "Prepare slides for the final presentation.",
+    "status": "pending",
+    "priority": "high",
+    "dueDate": "2026-11-30",
+    "isImportant": true,
+    "isDeleted": false,
+    "createdAt": "2026-11-23T08:00:00.000Z",
+    "updatedAt": "2026-11-23T08:00:00.000Z"
+  },
+  {
+    "id": "task-5",
+    "title": "Fix Responsive Issues",
+    "description": "Improve tablet and mobile layouts.",
+    "status": "in-progress",
+    "priority": "medium",
+    "dueDate": "2026-12-01",
+    "isImportant": false,
+    "isDeleted": false,
+    "createdAt": "2026-11-23T13:00:00.000Z",
+    "updatedAt": "2026-11-26T10:00:00.000Z"
+  },
+  {
+    "id": "task-6",
+    "title": "Old Design Draft",
+    "description": "An archived design task.",
+    "status": "pending",
+    "priority": "low",
+    "dueDate": "2026-11-20",
+    "isImportant": false,
+    "isDeleted": true,
+    "createdAt": "2026-11-20T10:00:00.000Z",
+    "updatedAt": "2026-11-26T10:00:00.000Z"
+  }
+]
