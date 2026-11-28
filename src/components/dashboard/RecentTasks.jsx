@@ -29,7 +29,7 @@ const formatDate = (date) => {
   });
 };
 
-export default function RecentTasks({ tasks = [], onAddTask }) {
+export default function RecentTasks({ tasks = [], updateTask, onAddTask }) {
   const [viewMode, setViewMode] = useState("kanban");
 
   const activeTasks = tasks.filter((task) => !task.isDeleted);
@@ -77,6 +77,27 @@ export default function RecentTasks({ tasks = [], onAddTask }) {
               <div
                 key={column.status}
                 className={`${styles.kanbanColumn} ${styles[column.color]}`}
+                onDragOver={(event) => {
+                  event.preventDefault();
+                  event.dataTransfer.dropEffect = "move";
+                }}
+                onDrop={(event) => {
+                  event.preventDefault();
+
+                  const taskId = event.dataTransfer.getData("text/plain");
+
+                  if (!taskId) return;
+
+                  const draggedTask = tasks.find((task) => task.id === taskId);
+
+                  if (!draggedTask) return;
+
+                  if (draggedTask.status === column.status) return;
+
+                  updateTask(taskId, {
+                    status: column.status,
+                  });
+                }}
               >
                 <div className={styles.columnHeader}>
                   <h3>{column.title}</h3>
@@ -88,7 +109,15 @@ export default function RecentTasks({ tasks = [], onAddTask }) {
 
                 <div className={styles.columnBody}>
                   {columnTasks.map((task) => (
-                    <article key={task.id} className={styles.taskCard}>
+                    <article
+                      key={task.id}
+                      className={styles.taskCard}
+                      draggable={true}
+                      onDragStart={(event) => {
+                        event.dataTransfer.setData("text/plain", task.id);
+                        event.dataTransfer.effectAllowed = "move";
+                      }}
+                    >
                       <div
                         className={`${styles.priorityLine} ${styles[task.priority]}`}
                       />
