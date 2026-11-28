@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styles from "./RecentTasks.module.css";
+import TaskDetailsModal from "../tasks/TaskDetailsModal";
 
 const columns = [
   {
@@ -29,10 +30,85 @@ const formatDate = (date) => {
   });
 };
 
-export default function RecentTasks({ tasks = [], updateTask, onAddTask }) {
+const statusLabel = (status) => {
+  return columns.find((column) => column.status === status)?.title || "Unknown";
+};
+
+export default function RecentTasks({
+  tasks = [],
+  updateTask,
+  deleteTask,
+  onAddTask,
+}) {
   const [viewMode, setViewMode] = useState("kanban");
+  const [draggedTaskId, setDraggedTaskId] = useState(null);
+  const [dragOverColumn, setDragOverColumn] = useState(null);
+  const [selectedTaskId, setSelectedTaskId] = useState(null);
 
   const activeTasks = tasks.filter((task) => !task.isDeleted);
+
+  const selectedTask =
+    activeTasks.find((task) => String(task.id) === String(selectedTaskId)) ||
+    null;
+
+  const openTask = (task) => {
+    setSelectedTaskId(task.id);
+  };
+
+  const handleQuickDelete = (event, task) => {
+    event.stopPropagation();
+
+    const confirmed = window.confirm(`Move "${task.title}" to Trash?`);
+
+    if (!confirmed) return;
+
+    deleteTask(task.id);
+  };
+
+  const handleDragStart = (event, task) => {
+    setDraggedTaskId(String(task.id));
+
+    event.dataTransfer.setData("text/plain", String(task.id));
+
+    event.dataTransfer.effectAllowed = "move";
+  };
+
+  const handleDragOver = (event, column) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+
+    if (dragOverColumn !== column.status) {
+      setDragOverColumn(column.status);
+    }
+  };
+
+  const handleDrop = (event, column) => {
+    event.preventDefault();
+
+    const taskId = event.dataTransfer.getData("text/plain");
+
+    try {
+      if (!taskId) return;
+
+      const draggedTask = tasks.find((task) => String(task.id) === taskId);
+
+      if (!draggedTask || draggedTask.isDeleted) return;
+
+      if (draggedTask.status === column.status) return;
+
+      updateTask(draggedTask.id, {
+        status: column.status,
+      });
+    } finally {
+      setDraggedTaskId(null);
+      setDragOverColumn(null);
+    }
+  };
+
+  const handleDragEnd = () => {
+    setDraggedTaskId(null);
+    setDragOverColumn(null);
+  };
 
   return (
     <section className={styles.tasksSection}>
@@ -45,6 +121,7 @@ export default function RecentTasks({ tasks = [], updateTask, onAddTask }) {
         <div className={styles.headerActions}>
           <div className={styles.viewToggle}>
             <button
+              type="button"
               className={viewMode === "kanban" ? styles.activeView : ""}
               onClick={() => setViewMode("kanban")}
             >
@@ -52,6 +129,7 @@ export default function RecentTasks({ tasks = [], updateTask, onAddTask }) {
             </button>
 
             <button
+              type="button"
               className={viewMode === "list" ? styles.activeView : ""}
               onClick={() => setViewMode("list")}
             >
@@ -59,7 +137,11 @@ export default function RecentTasks({ tasks = [], updateTask, onAddTask }) {
             </button>
           </div>
 
-          <button className={styles.addTaskButton} onClick={onAddTask}>
+          <button
+            type="button"
+            className={styles.addTaskButton}
+            onClick={onAddTask}
+          >
             <span>＋</span>
             Add Task
           </button>
@@ -76,27 +158,17 @@ export default function RecentTasks({ tasks = [], updateTask, onAddTask }) {
             return (
               <div
                 key={column.status}
-                className={`${styles.kanbanColumn} ${styles[column.color]}`}
-                onDragOver={(event) => {
-                  event.preventDefault();
-                  event.dataTransfer.dropEffect = "move";
-                }}
-                onDrop={(event) => {
-                  event.preventDefault();
-
-                  const taskId = event.dataTransfer.getData("text/plain");
-
-                  if (!taskId) return;
-
-                  const draggedTask = tasks.find((task) => task.id === taskId);
-
-                  if (!draggedTask) return;
-
-                  if (draggedTask.status === column.status) return;
-
-                  updateTask(taskId, {
-                    status: column.status,
-                  });
+                className={`
+                  ${styles.kanbanColumn}
+                  ${styles[column.color]}
+                  ${dragOverColumn === column.status ? styles.dragOver : ""}
+                `}
+                onDragOver={(event) => handleDragOver(event, column)}
+                onDrop={(event) => handleDrop(event, column)}
+                onDragLeave={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setDragOverColumn(null);
+                  }
                 }}
               >
                 <div className={styles.columnHeader}>
@@ -104,46 +176,90 @@ export default function RecentTasks({ tasks = [], updateTask, onAddTask }) {
 
                   <span className={styles.taskCount}>{columnTasks.length}</span>
 
-                  <button className={styles.moreButton}>⋮</button>
+                  <button
+                    type="button"
+                    className={styles.moreButton}
+                    aria-label={`More options for ${column.title}`}
+                  >
+                    ⋮
+                  </button>
                 </div>
 
                 <div className={styles.columnBody}>
                   {columnTasks.map((task) => (
                     <article
                       key={task.id}
-                      className={styles.taskCard}
-                      draggable={true}
-                      onDragStart={(event) => {
-                        event.dataTransfer.setData("text/plain", task.id);
-                        event.dataTransfer.effectAllowed = "move";
-                      }}
+                      className={`
+                        ${styles.taskCard}
+                        ${
+                          draggedTaskId === String(task.id)
+                            ? styles.dragging
+                            : ""
+                        }
+                      `}
+                      draggable
+                      onDragStart={(event) => handleDragStart(event, task)}
+                      onDragEnd={handleDragEnd}
                     >
-                      <div
-                        className={`${styles.priorityLine} ${styles[task.priority]}`}
-                      />
+                      <button
+                        type="button"
+                        className={styles.taskOpenButton}
+                        aria-label={`Open task: ${task.title}`}
+                        onClick={() => openTask(task)}
+                      >
+                        <div
+                          className={`${styles.priorityLine} ${styles[task.priority]}`}
+                        />
 
-                      <div className={styles.cardContent}>
-                        <div className={styles.cardTitle}>
-                          <h4>{task.title}</h4>
+                        <div className={styles.cardContent}>
+                          <div className={styles.cardTitle}>
+                            <h4>{task.title}</h4>
 
-                          {task.isImportant && (
-                            <span className={styles.star}>★</span>
-                          )}
+                            {task.isImportant && (
+                              <span className={styles.star}>★</span>
+                            )}
+                          </div>
+
+                          <div className={styles.cardMeta}>
+                            <span
+                              className={`${styles.priorityBadge} ${styles[task.priority]}`}
+                            >
+                              {task.priority}
+                            </span>
+
+                            <span className={styles.dueDate}>
+                              <span>▦</span>
+                              {formatDate(task.dueDate)}
+                            </span>
+                          </div>
                         </div>
+                      </button>
 
-                        <div className={styles.cardMeta}>
-                          <span
-                            className={`${styles.priorityBadge} ${styles[task.priority]}`}
-                          >
-                            {task.priority}
-                          </span>
-
-                          <span className={styles.dueDate}>
-                            <span>▦</span>
-                            {formatDate(task.dueDate)}
-                          </span>
-                        </div>
-                      </div>
+                      <button
+                        type="button"
+                        className={styles.deleteTaskButton}
+                        title="Move to Trash"
+                        aria-label={`Delete task: ${task.title}`}
+                        onClick={(event) => handleQuickDelete(event, task)}
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="17"
+                          height="17"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M3 6h18" />
+                          <path d="M8 6V4h8v2" />
+                          <path d="m19 6-1 14H6L5 6" />
+                          <path d="M10 11v5" />
+                          <path d="M14 11v5" />
+                        </svg>
+                      </button>
                     </article>
                   ))}
 
@@ -168,7 +284,13 @@ export default function RecentTasks({ tasks = [], updateTask, onAddTask }) {
 
           {activeTasks.map((task) => (
             <div key={task.id} className={styles.listRow}>
-              <span className={styles.listTaskTitle}>{task.title}</span>
+              <button
+                type="button"
+                className={styles.listTaskTitle}
+                onClick={() => openTask(task)}
+              >
+                {task.title}
+              </button>
 
               <span
                 className={`${styles.priorityBadge} ${styles[task.priority]}`}
@@ -177,11 +299,7 @@ export default function RecentTasks({ tasks = [], updateTask, onAddTask }) {
               </span>
 
               <span className={styles.listStatus}>
-                {task.status === "pending"
-                  ? "To Do"
-                  : task.status === "in-progress"
-                    ? "In Progress"
-                    : "Completed"}
+                {statusLabel(task.status)}
               </span>
 
               <span className={styles.dueDate}>{formatDate(task.dueDate)}</span>
@@ -192,6 +310,16 @@ export default function RecentTasks({ tasks = [], updateTask, onAddTask }) {
             <div className={styles.emptyColumn}>No tasks available</div>
           )}
         </div>
+      )}
+
+      {selectedTask && (
+        <TaskDetailsModal
+          key={selectedTask.id}
+          task={selectedTask}
+          updateTask={updateTask}
+          onDelete={deleteTask}
+          onClose={() => setSelectedTaskId(null)}
+        />
       )}
     </section>
   );

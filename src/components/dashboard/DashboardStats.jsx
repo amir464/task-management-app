@@ -1,37 +1,42 @@
 import styles from "./DashboardStats.module.css";
-
-const cards = [
-  {
-    id: "total",
-    title: "Total Tasks",
-    icon: "☷",
-    color: "blue",
-    value: 12,
-  },
-  {
-    id: "completed",
-    title: "Completed",
-    icon: "✓",
-    color: "green",
-    value: 5,
-  },
-  {
-    id: "progress",
-    title: "In Progress",
-    icon: "◷",
-    color: "orange",
-    value: 4,
-  },
-  {
-    id: "pending",
-    title: "Pending",
-    icon: "!",
-    color: "purple",
-    value: 3,
-  },
-];
+import { useTasksContext } from "../../hooks/useTasksContext";
 
 export default function DashboardStats() {
+  const { tasks } = useTasksContext();
+
+  const activeTasks = tasks.filter((task) => !task.isDeleted);
+
+  const cards = [
+    {
+      id: "total",
+      title: "Total Tasks",
+      icon: "☷",
+      color: "blue",
+      value: activeTasks.length,
+    },
+    {
+      id: "completed",
+      title: "Completed",
+      icon: "✓",
+      color: "green",
+      value: activeTasks.filter((task) => task.status === "completed").length,
+    },
+    {
+      id: "progress",
+      title: "In Progress",
+      icon: "◷",
+      color: "orange",
+      value: activeTasks.filter((task) => task.status === "in-progress").length,
+    },
+    {
+      id: "pending",
+      title: "Pending",
+      icon: "!",
+      color: "purple",
+      value: activeTasks.filter((task) => task.status === "pending").length,
+    },
+  ];
+
   return (
     <section className={styles.statsGrid}>
       {cards.map((card) => (

@@ -1,0 +1,517 @@
+
+.allTasksPage {
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.pageHeader h1 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.pageHeader p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.taskSummary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 105px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.taskSummary strong {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.taskSummary span {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.searchBox,
+.sortBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  height: 46px;
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  transition: border-color var(--transition-fast);
+}
+
+.searchBox {
+  flex: 1;
+}
+
+.searchBox:focus-within,
+.sortBox:focus-within {
+  border-color: var(--color-primary);
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.searchBox input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.searchBox input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.searchBox button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.sortBox {
+  flex-shrink: 0;
+}
+
+.sortBox select {
+  max-width: 150px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.filterSection {
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.filterHeading,
+.filterHeading > div {
+  display: flex;
+  align-items: center;
+}
+
+.filterHeading {
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.filterHeading > div {
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.filterHeading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.filterGroup label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.filterGroup select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.filterGroup select:focus {
+  border-color: var(--color-primary);
+}
+
+.clearButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  color: var(--color-primary-hover);
+}
+
+.resultsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.resultsHeader > div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.resultsHeader h2 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.resultsHeader span {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.taskCard {
+  display: flex;
+  overflow: hidden;
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.taskCard:hover {
+  border-color: var(--color-text-muted);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.priorityLine {
+  width: 4px;
+  flex-shrink: 0;
+}
+
+.priorityLine.high {
+  background: var(--priority-high);
+}
+
+.priorityLine.medium {
+  background: var(--priority-medium);
+}
+
+.priorityLine.low {
+  background: var(--priority-low);
+}
+
+.taskContent {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.taskMain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.taskMain h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.star {
+  flex-shrink: 0;
+  color: var(--priority-medium);
+}
+
+.description {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.taskMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.priorityBadge,
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.priorityBadge.high {
+  background: color-mix(in srgb, var(--priority-high) 12%, var(--color-surface));
+  color: var(--priority-high);
+}
+
+.priorityBadge.medium {
+  background: color-mix(in srgb, var(--priority-medium) 15%, var(--color-surface));
+  color: var(--priority-medium);
+}
+
+.priorityBadge.low {
+  background: color-mix(in srgb, var(--priority-low) 12%, var(--color-surface));
+  color: var(--priority-low);
+}
+
+.statusBadge.pending {
+  background: color-mix(in srgb, var(--status-pending) 12%, var(--color-surface));
+  color: var(--status-pending);
+}
+
+.statusBadge.in-progress {
+  background: color-mix(in srgb, var(--status-in-progress) 12%, var(--color-surface));
+  color: var(--status-in-progress);
+}
+
+.statusBadge.completed {
+  background: color-mix(in srgb, var(--status-completed) 12%, var(--color-surface));
+  color: var(--status-completed);
+}
+
+.dueDate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: var(--space-8);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-xl);
+  text-align: center;
+}
+
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-muted);
+}
+
+.emptyState h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.emptyState p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.resetButton {
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.resetButton:hover {
+  background: var(--color-primary);
+  color: white;
+}
+
+.clearButton:focus-visible,
+.resetButton:focus-visible,
+.searchBox button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 1000px) {
+  .filterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .pageHeader {
+    align-items: flex-start;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchBox,
+  .sortBox {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sortBox select {
+    max-width: none;
+    flex: 1;
+  }
+
+  .filterSection {
+    padding: var(--space-4);
+  }
+
+  .taskContent {
+    padding: var(--space-3);
+  }
+}
+
+@media (max-width: 420px) {
+  .pageHeader {
+    flex-wrap: wrap;
+  }
+
+  .taskSummary {
+    width: 100%;
+    box-sizing: border-box;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  .filterGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .resultsHeader h2 {
+    font-size: var(--font-size-base);
+  }
+
+  .emptyState {
+    min-height: 250px;
+    padding: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taskCard {
+    transition: none;
+  }
+
+  .taskCard:hover {
+    transform: none;
+  }
+}

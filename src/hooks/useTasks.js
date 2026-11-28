@@ -43,5 +43,17 @@ export const useTasks = () => {
       );
     });
   };
-  return { tasks, addTask, updateTask, deleteTask, restoreTask };
+  const permanentDeleteTask = (id) => {
+    setTasks((prevTasks) =>
+      prevTasks.filter((task) => task.id !== id || !task.isDeleted),
+    );
+  };
+  return {
+    tasks,
+    addTask,
+    updateTask,
+    deleteTask,
+    restoreTask,
+    permanentDeleteTask,
+  };
 };
