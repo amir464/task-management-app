@@ -9,7 +9,14 @@ import SidebarProfile from "./sidebar/SidebarProfile";
 import styles from "./Sidebar.module.css";
 
 const Sidebar = forwardRef(function Sidebar(
-  { isOpen, toggleSidebar, closeSidebar, closeButtonRef },
+  {
+    isOpen,
+    toggleSidebar,
+    closeSidebar,
+    closeButtonRef,
+    selectedStatus,
+    onStatusChange,
+  },
   ref,
 ) {
   return (
@@ -31,7 +38,10 @@ const Sidebar = forwardRef(function Sidebar(
 
       <SidebarNavigation onNavigate={closeSidebar} />
 
-      <SidebarFilters />
+      <SidebarFilters
+        selectedStatus={selectedStatus}
+        onStatusChange={onStatusChange}
+      />
 
       <div className={styles.sidebarBottom}>
         <SidebarAppearance />

@@ -1,5 +1,6 @@
 .mainLayout {
   display: flex;
+  align-items: stretch;
   width: 100%;
   min-height: 100vh;
   position: relative;
@@ -30,6 +31,17 @@
   display: none;
 }
 
+/* Desktop Sidebar Height */
+
+@media (min-width: 1025px) {
+  .sidebarSlot {
+    display: flex;
+    align-self: stretch;
+  }
+}
+
+/* Tablet */
+
 @media (min-width: 769px) and (max-width: 1024px) {
   .sidebarSlot {
     flex: 0 0 72px;
@@ -49,6 +61,8 @@
     cursor: pointer;
   }
 }
+
+/* Mobile */
 
 @media (max-width: 768px) {
   .sidebarSlot {

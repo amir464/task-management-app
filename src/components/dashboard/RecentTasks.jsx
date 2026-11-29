@@ -39,6 +39,8 @@ export default function RecentTasks({
   updateTask,
   deleteTask,
   onAddTask,
+  selectedStatus = "all",
+  searchQuery = "",
 }) {
   const [viewMode, setViewMode] = useState("kanban");
   const [draggedTaskId, setDraggedTaskId] = useState(null);
@@ -46,7 +48,22 @@ export default function RecentTasks({
   const [selectedTaskId, setSelectedTaskId] = useState(null);
 
   const activeTasks = tasks.filter((task) => !task.isDeleted);
+  const normalizedSearch = searchQuery.trim().toLocaleLowerCase("fa-IR");
 
+  const filteredTasks = activeTasks.filter((task) => {
+    const matchesStatus =
+      selectedStatus === "all" || task.status === selectedStatus;
+
+    const searchableText = [task.title, task.description]
+      .filter(Boolean)
+      .join(" ")
+      .toLocaleLowerCase("fa-IR");
+
+    const matchesSearch =
+      !normalizedSearch || searchableText.includes(normalizedSearch);
+
+    return matchesStatus && matchesSearch;
+  });
   const selectedTask =
     activeTasks.find((task) => String(task.id) === String(selectedTaskId)) ||
     null;
@@ -151,7 +168,7 @@ export default function RecentTasks({
       {viewMode === "kanban" && (
         <div className={styles.kanbanBoard}>
           {columns.map((column) => {
-            const columnTasks = activeTasks.filter(
+            const columnTasks = filteredTasks.filter(
               (task) => task.status === column.status,
             );
 
@@ -282,7 +299,7 @@ export default function RecentTasks({
             <span>Due Date</span>
           </div>
 
-          {activeTasks.map((task) => (
+          {filteredTasks.map((task) => (
             <div key={task.id} className={styles.listRow}>
               <button
                 type="button"
@@ -306,7 +323,7 @@ export default function RecentTasks({
             </div>
           ))}
 
-          {activeTasks.length === 0 && (
+          {filteredTasks.length === 0 && (
             <div className={styles.emptyColumn}>No tasks available</div>
           )}
         </div>

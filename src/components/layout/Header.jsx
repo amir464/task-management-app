@@ -1,7 +1,12 @@
 import { Menu, Search, Bell, Settings } from "lucide-react";
 import styles from "./Header.module.css";
 
-export default function Header({ onOpenSidebar, isSidebarOpen }) {
+export default function Header({
+  onOpenSidebar,
+  isSidebarOpen,
+  searchQuery = "",
+  onSearchChange,
+}) {
   return (
     <header className={styles.header}>
       <button
@@ -22,6 +27,8 @@ export default function Header({ onOpenSidebar, isSidebarOpen }) {
           type="search"
           placeholder="Search tasks..."
           aria-label="Search tasks"
+          value={searchQuery}
+          onChange={(event) => onSearchChange?.(event.target.value)}
         />
       </div>
 

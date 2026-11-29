@@ -101,14 +101,17 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
-  align-items: stretch;
+  align-items: start;
+  align-content: start;
+  grid-auto-rows: max-content;
 }
 
 .kanbanColumn {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 500px;
+  min-height: 0;
+  align-self: start;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -212,8 +215,8 @@
 .columnBody {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 440px;
+  flex: 0 0 auto;
+  min-height: 0;
   gap: 10px;
   padding: 10px;
   box-sizing: border-box;
@@ -221,6 +224,7 @@
 
 .taskCard {
   display: flex;
+  position: relative;
   overflow: hidden;
   min-width: 0;
   flex-shrink: 0;
@@ -411,24 +415,17 @@
   color: var(--color-text-secondary);
 }
 
-.taskCard {
-  position: relative;
-}
-
 .taskOpenButton {
   display: flex;
   flex: 1;
   min-width: 0;
   width: 100%;
   padding: 0;
-
   border: none;
   background: transparent;
-
   text-align: left;
   color: inherit;
   font: inherit;
-
   cursor: pointer;
 }
 
@@ -446,21 +443,15 @@
   top: 9px;
   right: 9px;
   z-index: 2;
-
   width: 30px;
   height: 30px;
-
   display: grid;
   place-items: center;
-
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-
   background: var(--color-surface);
   color: var(--color-text-muted);
-
   cursor: pointer;
-
   transition:
     background var(--transition-fast),
     color var(--transition-fast),
@@ -488,7 +479,6 @@
   padding: 0;
   border: none;
   background: transparent;
-
   text-align: left;
   font: inherit;
   cursor: pointer;
@@ -502,6 +492,67 @@
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
+}
+
+:global([data-theme="dark"]) .kanbanColumn.blue {
+  background-color: #17263d;
+}
+
+:global([data-theme="dark"]) .kanbanColumn.orange {
+  background-color: #30281c;
+}
+
+:global([data-theme="dark"]) .kanbanColumn.green {
+  background-color: #16312b;
+}
+
+:global([data-theme="dark"]) .blue .columnHeader {
+  background-color: #203653;
+}
+
+:global([data-theme="dark"]) .orange .columnHeader {
+  background-color: #40321e;
+}
+
+:global([data-theme="dark"]) .green .columnHeader {
+  background-color: #1d4036;
+}
+
+:global([data-theme="dark"]) .kanbanColumn.blue.dragOver {
+  background-color: #223d60;
+}
+
+:global([data-theme="dark"]) .kanbanColumn.orange.dragOver {
+  background-color: #4a371d;
+}
+
+:global([data-theme="dark"]) .kanbanColumn.green.dragOver {
+  background-color: #245346;
+}
+
+:global([data-theme="dark"]) .priorityBadge.high {
+  background-color: rgba(248, 113, 113, 0.15);
+  color: var(--priority-high);
+}
+
+:global([data-theme="dark"]) .priorityBadge.medium {
+  background-color: rgba(251, 191, 36, 0.15);
+  color: var(--priority-medium);
+}
+
+:global([data-theme="dark"]) .priorityBadge.low {
+  background-color: rgba(52, 211, 153, 0.15);
+  color: var(--priority-low);
+}
+
+:global([data-theme="dark"]) .taskCard:hover {
+  border-color: var(--color-text-muted);
+}
+
+:global([data-theme="dark"]) .deleteTaskButton:hover {
+  background-color: rgba(248, 113, 113, 0.15);
+  border-color: var(--priority-high);
+  color: var(--priority-high);
 }
 
 @media (max-width: 1050px) {
@@ -538,6 +589,7 @@
   }
 
   .columnBody {
+    flex: 1;
     min-height: 340px;
   }
 
@@ -549,6 +601,7 @@
   .listRow {
     min-width: 570px;
   }
+
   .deleteTaskButton {
     width: 34px;
     height: 34px;

@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router-dom";
+
 import MainLayout from "../components/layout/MainLayout";
-import Dashboard from "../pages/Dashboard";
 import AllTasks from "../pages/AllTasks";
 import MyTasks from "../pages/MyTasks";
 import SharedTasks from "../pages/SharedTasks";
@@ -12,7 +12,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<MainLayout />}>
-        <Route index element={<Dashboard />} />
+        <Route index element={<AllTasks />} />
 
         <Route path="tasks" element={<AllTasks />} />
         <Route path="my-tasks" element={<MyTasks />} />
@@ -20,6 +20,7 @@ function AppRoutes() {
         <Route path="important" element={<ImportantTasks />} />
         <Route path="trash" element={<Trash />} />
       </Route>
+
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

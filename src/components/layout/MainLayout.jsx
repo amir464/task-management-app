@@ -6,7 +6,8 @@ import styles from "./MainLayout.module.css";
 
 export default function MainLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
+  const [selectedStatus, setSelectedStatus] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const sidebarRef = useRef(null);
   const closeButtonRef = useRef(null);
 
@@ -120,14 +121,26 @@ export default function MainLayout() {
           isOpen={isSidebarOpen}
           toggleSidebar={toggleSidebar}
           closeSidebar={closeSidebar}
+          selectedStatus={selectedStatus}
+          onStatusChange={setSelectedStatus}
         />
       </div>
 
       <div className={styles.mainContent}>
-        <Header onOpenSidebar={openSidebar} isSidebarOpen={isSidebarOpen} />
+        <Header
+          onOpenSidebar={openSidebar}
+          isSidebarOpen={isSidebarOpen}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+        />
 
         <main className={styles.main}>
-          <Outlet />
+          <Outlet
+            context={{
+              selectedStatus,
+              searchQuery,
+            }}
+          />
         </main>
       </div>
     </div>

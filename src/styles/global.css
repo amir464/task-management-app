@@ -77,3 +77,8 @@ ol {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}

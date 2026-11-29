@@ -1,7 +1,7 @@
-import styles from "./DashboardStats.module.css";
+import styles from "./AllTasksStats.module.css";
 import { useTasksContext } from "../../hooks/useTasksContext";
 
-export default function DashboardStats() {
+export default function AllTasksStats() {
   const { tasks } = useTasksContext();
 
   const activeTasks = tasks.filter((task) => !task.isDeleted);

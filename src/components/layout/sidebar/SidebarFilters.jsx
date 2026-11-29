@@ -1,7 +1,29 @@
 import { ListFilter } from "lucide-react";
 import styles from "./SidebarFilters.module.css";
 
-export default function SidebarFilters() {
+const filters = [
+  {
+    id: "all",
+    label: "All",
+  },
+  {
+    id: "pending",
+    label: "Pending",
+  },
+  {
+    id: "in-progress",
+    label: "In Progress",
+  },
+  {
+    id: "completed",
+    label: "Completed",
+  },
+];
+
+export default function SidebarFilters({
+  selectedStatus = "all",
+  onStatusChange,
+}) {
   return (
     <section className={styles.filters}>
       <h3 className={styles.title}>
@@ -10,41 +32,20 @@ export default function SidebarFilters() {
       </h3>
 
       <fieldset className={styles.fieldset} aria-label="Filter tasks by status">
-        <div className={styles.option}>
-          <input
-            type="radio"
-            id="all"
-            name="show_tasks"
-            value="all"
-            defaultChecked
-          />
-          <label htmlFor="all">All</label>
-        </div>
+        {filters.map((filter) => (
+          <div className={styles.option} key={filter.id}>
+            <input
+              type="radio"
+              id={`task-filter-${filter.id}`}
+              name="show_tasks"
+              value={filter.id}
+              checked={selectedStatus === filter.id}
+              onChange={() => onStatusChange?.(filter.id)}
+            />
 
-        <div className={styles.option}>
-          <input type="radio" id="pending" name="show_tasks" value="pending" />
-          <label htmlFor="pending">Pending</label>
-        </div>
-
-        <div className={styles.option}>
-          <input
-            type="radio"
-            id="in-progress"
-            name="show_tasks"
-            value="in-progress"
-          />
-          <label htmlFor="in-progress">In Progress</label>
-        </div>
-
-        <div className={styles.option}>
-          <input
-            type="radio"
-            id="completed"
-            name="show_tasks"
-            value="completed"
-          />
-          <label htmlFor="completed">Completed</label>
-        </div>
+            <label htmlFor={`task-filter-${filter.id}`}>{filter.label}</label>
+          </div>
+        ))}
       </fieldset>
     </section>
   );

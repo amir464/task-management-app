@@ -109,12 +109,42 @@
   justify-content: center;
   width: 20px;
   height: 20px;
-
   border-radius: 50%;
   background-color: #ef4444;
   color: #ffffff;
   font-size: 11px;
   font-weight: 600;
+}
+
+:global([data-theme="dark"]) .header {
+  background-color: var(--color-background);
+}
+
+:global([data-theme="dark"]) .search {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+:global([data-theme="dark"]) .search:focus-within {
+  background-color: var(--color-surface-secondary);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+}
+
+:global([data-theme="dark"]) .search input {
+  color: var(--color-text);
+}
+
+:global([data-theme="dark"]) .search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+:global([data-theme="dark"]) .menuButton,
+:global([data-theme="dark"]) .actions {
+  color: var(--color-text);
+}
+
+:global([data-theme="dark"]) .menuButton:hover {
+  background-color: var(--color-surface-secondary);
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {

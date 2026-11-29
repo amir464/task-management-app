@@ -1,21 +1,13 @@
-
-import { useState } from "react";
 import { Sun, Moon } from "lucide-react";
+import { useTheme } from "../../../hooks/useTheme";
 import styles from "./SidebarAppearance.module.css";
 
 export default function SidebarAppearance() {
-  const [theme, setTheme] = useState("light");
+  const { theme, setTheme } = useTheme();
 
   return (
-    <section
-      className={styles.appearance}
-      aria-label="Appearance"
-    >
-      <div
-        className={styles.themeSwitcher}
-        role="group"
-        aria-label="Theme"
-      >
+    <section className={styles.appearance} aria-label="Appearance">
+      <div className={styles.themeSwitcher} role="group" aria-label="Theme">
         <button
           type="button"
           className={`${styles.button} ${

@@ -11,13 +11,14 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--color-surface);
+  color: #ffff;
 }
 
 .desktopBrandName,
 .brandName {
   white-space: nowrap;
   font-weight: 600;
+  color: #ffff;
 }
 
 .logo {
@@ -39,12 +40,24 @@
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: var(--color-surface);
+  color: #ffff;
   cursor: pointer;
 }
 
 .closeButton:hover {
   background-color: rgba(255, 255, 255, 0.1);
+}
+:global([data-theme="dark"]) .desktopLink,
+:global([data-theme="dark"]) .desktopBrandName,
+:global([data-theme="dark"]) .brandName,
+:global([data-theme="dark"]) .tabletToggle,
+:global([data-theme="dark"]) .closeButton {
+  color: #ffffff;
+}
+
+:global([data-theme="dark"]) .closeButton svg {
+  color: #ffffff;
+  stroke: currentColor;
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
@@ -62,7 +75,7 @@
     padding: 0;
     border: none;
     background: transparent;
-    color: var(--color-surface);
+    color: #ffff;
 
     cursor: pointer;
   }
@@ -98,7 +111,6 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-
     width: 40px;
     height: 40px;
   }
